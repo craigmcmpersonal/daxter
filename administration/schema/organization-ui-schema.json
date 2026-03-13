@@ -1,0 +1,58 @@
+{
+  "identifier": {
+    "ui:readonly": true
+  },
+  "name": {
+    "ui:autofocus": true
+  },
+  "iconSVG": {
+    "ui:widget": "textarea"
+  },
+  "claims": {
+    "items": {
+      "userInputType": {
+        "ui:widget": "select"
+      },
+      "dataType": {
+        "ui:widget": "select"
+      }
+    }
+  },
+  "identityProviderConfiguration": {
+    "protocol": {
+      "ui:widget": "radio"
+    }
+  },
+  "applicationBranding": {
+    "ui:title": "Application Branding",
+    "ui:options": {
+      "orderable": true,
+      "addButtonLabel": "Add Application Branding"
+    }
+  },
+  "triggerAPIs": {
+    "ui:title": "Web Service Triggers",
+    "ui:options": {
+      "orderable": true,
+      "addButtonLabel": "Add Trigger Configuration"
+    }
+  },
+  "relyingPartyConfigurations": {
+    "ui:options": {
+      "orderable": true,
+      "addButtonLabel": "Add Relying Party Configuration"
+    },
+    "additionalProperties": {
+      "claimsList": {
+        "items": {
+          "userInputType": {
+            "ui:widget": "select"
+          },
+          "dataType": {
+            "ui:widget": "select"
+          }
+        }
+      }
+    }
+  }
+}

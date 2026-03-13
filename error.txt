@@ -1,0 +1,50 @@
+[DIAG] dotenv file path: C:\repos\dx\administration\server\.env
+[DIAG] dotenv file exists: true
+[DIAG] dotenv error: none
+[DIAG] dotenv parsed keys: [
+  'TENANT_IDENTIFIER',
+  'CLIENT_IDENTIFIER',
+  'CLIENT_SECRET',
+  'STORAGE_CONNECTION_STRING'
+]
+[DIAG] STORAGE_CONNECTION_STRING is set: true
+[INFO] Registered type: organization
+[INFO] Loaded 1 type schema(s).
+[INFO] Server listening on port 3000.
+PS C:\repos\dx\administration\server> npm start
+
+> daxter@1.0.0 start
+> node index.js
+
+[INFO] Registered type: organization
+[INFO] Loaded 1 type schema(s).
+[INFO] Server listening on port 3000.
+[ERROR] Failed to create object of type organization. GraphError: Access token validation failure. Invalid audience.
+    at new GraphError (C:\repos\dx\administration\server\node_modules\@microsoft\microsoft-graph-client\lib\src\GraphError.js:34:28)
+    at GraphErrorHandler.constructErrorFromResponse (C:\repos\dx\administration\server\node_modules\@microsoft\microsoft-graph-client\lib\src\GraphErrorHandler.js:63:22)
+    at Function.<anonymous> (C:\repos\dx\administration\server\node_modules\@microsoft\microsoft-graph-client\lib\src\GraphErrorHandler.js:91:48)
+    at step (C:\repos\dx\administration\server\node_modules\tslib\tslib.js:196:27)
+    at Object.next (C:\repos\dx\administration\server\node_modules\tslib\tslib.js:177:57)
+    at C:\repos\dx\administration\server\node_modules\tslib\tslib.js:170:75
+    at new Promise (<anonymous>)
+    at Object.__awaiter (C:\repos\dx\administration\server\node_modules\tslib\tslib.js:166:16)
+    at GraphErrorHandler.getError (C:\repos\dx\administration\server\node_modules\@microsoft\microsoft-graph-client\lib\src\GraphErrorHandler.js:87:24)
+    at GraphRequest.<anonymous> (C:\repos\dx\administration\server\node_modules\@microsoft\microsoft-graph-client\lib\src\GraphRequest.js:315:84) {
+  statusCode: 401,
+  code: 'InvalidAuthenticationToken',
+  requestId: '276ae6a9-e359-454f-9a4a-da3e23589b81',
+  date: 2026-03-12T23:53:50.000Z,
+  body: '{"code":"InvalidAuthenticationToken","message":"Access token validation failure. Invalid audience.","innerError":{"date":"2026-03-12T16:53:50","request-id":"276ae6a9-e359-454f-9a4a-da3e23589b81","client-request-id":"92d83514-e4bb-5f65-9c0b-bcc671551330"}}',
+  headers: Headers {
+    'transfer-encoding': 'chunked',
+    'content-type': 'application/json',
+    'content-encoding': 'gzip',
+    vary: 'Accept-Encoding',
+    'strict-transport-security': 'max-age=31536000',
+    'request-id': '276ae6a9-e359-454f-9a4a-da3e23589b81',
+    'client-request-id': '92d83514-e4bb-5f65-9c0b-bcc671551330',
+    'x-ms-ags-diagnostic': '{"ServerInfo":{"DataCenter":"West US 2","Slice":"E","Ring":"4","ScaleUnit":"002","RoleInstance":"MWH0EPF000C6E51"}}',
+    'www-authenticate': 'Bearer realm="", authorization_uri="https://login.microsoftonline.com/common/oauth2/authorize", client_id="00000003-0000-0000-c000-000000000000"',
+    date: 'Thu, 12 Mar 2026 16:53:49 GMT'
+  }
+}

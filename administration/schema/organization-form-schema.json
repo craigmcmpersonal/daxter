@@ -1,0 +1,537 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "organization.json",
+  "title": "Organization",
+  "description": "Represents a business tenant (company, agency, or partner) whose users sign in through Extra External ID. Organizations are stored as groups in Entra External ID with the extension_a3621bdf60864e98ace44f698ffe3ca9_type attribute set to 'organization'. Organizations define per-tenant authentication, claims, branding, and lifecycle trigger configuration.",
+  "type": "object",
+  "x-entra-external-id-type":"group",
+  "properties": {
+    "identifier": {
+      "type": "string",
+      "description": "Unique identifier for the organization.",
+      "x-entra-external-id-object-attribute": "objectId",
+      "x-searchable": true
+    },
+    "name": {
+      "type": "string",
+      "description": "Display name of the organization.",
+      "x-entra-external-id-object-attribute": "displayName",
+      "x-required": true,
+      "x-searchable": true
+    },
+    "description": {
+      "type": "string",
+      "description": "Description of the organization.",
+      "x-entra-external-id-object-attribute": "description",
+      "x-required": true
+    },
+    "active": {
+      "type": "boolean",
+      "description": "Whether the organization is currently active.",
+      "x-entra-external-id-object-attribute": "extension_a3621bdf60864e98ace44f698ffe3ca9_active",
+      "x-default": true,
+      "x-searchable": true
+    },
+    "applications": {
+      "type": "array",
+      "items": { "type": "string" },
+      "description": "List of applications associated with this organization identified by Entra External ID application objectId."
+    },
+    "domains": {
+      "type": "array",
+      "items": { "type": "string" },
+      "description": "Email domains associated with this organization, used for automatic organization resolution during sign-in."
+    },
+    "multifactorAuthenticationRequired": {
+      "type": "boolean",
+      "description": "Whether multi-factor authentication is required for the entire organization."
+    },
+    "claims": {
+      "type": "array",
+      "items": { "$ref": "#/$defs/Claims" },
+      "description": "Organization-level custom claims applied to users within this organization."
+    },
+    "identityProviderConfiguration": {
+      "$ref": "#/$defs/Federation",
+      "description": "Identity provider federation configuration (local, OIDC, or SAML)."
+    },
+    "applicationBranding": {
+      "type": "object",
+      "additionalProperties": { "$ref": "#/$defs/ApplicationBranding" },
+      "description": "Per-application branding and display data, keyed by application ID."
+    },
+    "triggerAPIs": {
+      "type": "object",
+      "additionalProperties": { "$ref": "#/$defs/TriggerContainer" },
+      "description": "Per-application webhook trigger configurations for user lifecycle events, keyed by application ID."
+    },
+    "relyingPartyConfigurations": {
+      "type": "object",
+      "additionalProperties": { "$ref": "#/$defs/RelyingPartyConfiguration" },
+      "description": "Per-application Relying Party policy configurations, keyed by application ID."
+    },
+    "contentDefinitions": {
+      "type": "object",
+      "additionalProperties": { "type": "string" },
+      "description": "Organization-level content definition URL overrides for Entra External ID pages, keyed by content definition ID."
+    },
+    "iconURL": {
+      "type": "string",
+      "description": "URL to the organization's icon image."
+    },
+    "iconSVG": {
+      "type": "string",
+      "description": "Inline SVG markup for the organization's icon."
+    }
+  },
+  "required": ["name"],
+  "$defs": {
+    "Claims": {
+      "type": "object",
+      "description": "A custom claim definition with its data type, input type, and allowed values.",
+      "properties": {
+        "id": {
+          "type": "string",
+          "description": "Claim identifier/name."
+        },
+        "userInputType": {
+          "type": "string",
+          "description": "UI input type for the claim (e.g., TextBox, DropdownSingleSelect)."
+        },
+        "possibleValues": {
+          "type": "array",
+          "items": { "type": "string" },
+          "description": "Enumerated allowed values for the claim."
+        },
+        "dataType": {
+          "type": "string",
+          "description": "Data type of the claim value (e.g., string, boolean, int)."
+        },
+        "externalEnumeration": {
+          "$ref": "#/$defs/ExternalEnumerationReference",
+          "description": "Reference to an external file that provides the enumerated values for this claim."
+        }
+      },
+      "required": ["id"]
+    },
+    "ExternalEnumerationReference": {
+      "type": "object",
+      "description": "Reference to an external file (CSV or XLSX) that provides enumeration values for a claim.",
+      "properties": {
+        "url": {
+          "type": "string",
+          "description": "Base64URL-encoded URL to the external enumeration file."
+        },
+        "format": {
+          "$ref": "#/$defs/ExternalEnumerationFileFormatInformation",
+          "description": "Format descriptor for parsing the external enumeration file."
+        }
+      }
+    },
+    "ExternalEnumerationFileFormatInformation": {
+      "type": "object",
+      "description": "Describes how to parse an external enumeration file (CSV or XLSX).",
+      "properties": {
+        "fileType": {
+          "type": "string",
+          "enum": ["XLSX", "CSV"],
+          "description": "File format type."
+        },
+        "friendlyNameColumnHeader": {
+          "type": "string",
+          "description": "Column header for the friendly display name (used when hasHeaderRow is true)."
+        },
+        "valueColumnHeader": {
+          "type": "string",
+          "description": "Column header for the value (used when hasHeaderRow is true)."
+        },
+        "friendlyNameColumnIndex": {
+          "type": "integer",
+          "description": "Zero-based column index for the friendly display name (used when hasHeaderRow is false)."
+        },
+        "valueColumnIndex": {
+          "type": "integer",
+          "description": "Zero-based column index for the value (used when hasHeaderRow is false)."
+        },
+        "separator": {
+          "type": "string",
+          "description": "Field separator character (required for CSV files)."
+        },
+        "sheetId": {
+          "type": "string",
+          "description": "Sheet identifier (for XLSX files with multiple sheets)."
+        },
+        "useFriendlyNames": {
+          "type": "boolean",
+          "description": "Whether to use a separate friendly name column in addition to the value column."
+        },
+        "hasHeaderRow": {
+          "type": "boolean",
+          "description": "Whether the file has a header row."
+        },
+        "skipMalformedLines": {
+          "type": "boolean",
+          "description": "Whether to skip lines that cannot be parsed instead of failing."
+        }
+      }
+    },
+    "Federation": {
+      "type": "object",
+      "description": "Identity provider federation configuration for the organization. Determines whether users authenticate via local Entra External ID accounts, an OIDC provider, or a SAML IdP.",
+      "properties": {
+        "protocol": {
+          "type": "string",
+          "enum": ["local", "oidc", "saml"],
+          "description": "Federation protocol. 'local' uses Entra External ID local accounts, 'oidc' uses an OpenID Connect provider, 'saml' uses a SAML identity provider."
+        },
+        "oidcConfig": {
+          "$ref": "#/$defs/OIDCFederationConfiguration",
+          "description": "OIDC federation configuration (used when protocol is 'oidc')."
+        },
+        "samlConfig": {
+          "$ref": "#/$defs/SAMLFederationConfiguration",
+          "description": "SAML federation configuration (used when protocol is 'saml')."
+        },
+        "claimsMappings": {
+          "type": "array",
+          "items": { "$ref": "#/$defs/IDPClaims" },
+          "description": "Mappings between the external IdP's claim types and Entra External ID claim types."
+        }
+      },
+      "required": ["protocol"]
+    },
+    "OIDCFederationConfiguration": {
+      "type": "object",
+      "description": "Configuration for federating with an external OpenID Connect identity provider.",
+      "properties": {
+        "clientId": {
+          "type": "string",
+          "description": "OAuth2 client ID registered with the external OIDC provider."
+        },
+        "wellknownEndpoints": {
+          "type": "object",
+          "additionalProperties": { "type": "string" },
+          "description": "Map of individual well-known endpoint URLs (e.g., authorization, token, jwks), keyed by endpoint name."
+        },
+        "wellknownEndpoint": {
+          "type": "string",
+          "description": "OpenID Connect discovery endpoint URL (/.well-known/openid-configuration)."
+        },
+        "clientSecretContainerName": {
+          "type": "string",
+          "description": "Name of the IEF trust framework key container holding the client secret."
+        }
+      }
+    },
+    "SAMLFederationConfiguration": {
+      "type": "object",
+      "description": "Configuration for federating with an external SAML identity provider.",
+      "properties": {
+        "endpoints": {
+          "type": "object",
+          "additionalProperties": { "$ref": "#/$defs/SAMLFederationEndpoint" },
+          "description": "SAML federation endpoints, keyed by endpoint type (e.g., 'sso', 'slo')."
+        }
+      }
+    },
+    "SAMLFederationEndpoint": {
+      "type": "object",
+      "description": "Configuration for a single SAML federation endpoint.",
+      "properties": {
+        "metadataEndpoint": {
+          "type": "string",
+          "description": "URL to the SAML IdP's metadata document."
+        },
+        "signRequests": {
+          "type": "boolean",
+          "description": "Whether to sign SAML authentication requests."
+        },
+        "signAssertions": {
+          "type": "boolean",
+          "description": "Whether to require signed SAML assertions."
+        },
+        "signedResponse": {
+          "type": "boolean",
+          "description": "Whether to require a signed SAML response."
+        },
+        "signatureAlgorithm": {
+          "type": "string",
+          "description": "XML signature algorithm URI (e.g., http://www.w3.org/2001/04/xmldsig-more#rsa-sha256)."
+        },
+        "messageSigningCertificateContainerName": {
+          "type": "string",
+          "description": "Name of the IEF key container holding the certificate used to sign outbound SAML messages."
+        },
+        "metadataSigningCertificateContainerName": {
+          "type": "string",
+          "description": "Name of the IEF key container holding the certificate used to sign SAML metadata."
+        },
+        "assertionDecryptionCertificateContainerName": {
+          "type": "string",
+          "description": "Name of the IEF key container holding the certificate used to decrypt encrypted SAML assertions."
+        }
+      }
+    },
+    "IDPClaims": {
+      "type": "object",
+      "description": "Maps an external identity provider's claim type to an Entra External ID claim type.",
+      "properties": {
+        "ClaimTypeReferenceId": {
+          "type": "string",
+          "description": "Entra External ID claim type."
+        },
+        "PartnerClaimType": {
+          "type": "string",
+          "description": "The claim name as it appears in the external IdP's token or assertion."
+        },
+        "sendToSignInTrigger": {
+          "type": "boolean",
+          "description": "Whether this mapped claim should be forwarded to the sign-in trigger API."
+        }
+      }
+    },
+    "ApplicationBranding": {
+      "type": "object",
+      "description": "Per-application branding and display configuration scoped to this organization.",
+      "properties": {
+        "homepage": {
+          "type": "string",
+          "description": "URL to the application's homepage for this organization."
+        },
+        "iconURL": {
+          "type": "string",
+          "description": "URL to the application's icon image for this organization."
+        },
+        "iconSVG": {
+          "type": "string",
+          "description": "Inline SVG markup for the application's icon for this organization."
+        }
+      }
+    },
+    "TriggerContainer": {
+      "type": "object",
+      "description": "Collection of webhook triggers for user lifecycle events within a specific application.",
+      "properties": {
+        "createUserTrigger": {
+          "$ref": "#/$defs/Trigger",
+          "description": "Webhook called when a user is created."
+        },
+        "updateUserTrigger": {
+          "$ref": "#/$defs/Trigger",
+          "description": "Webhook called when a user is updated."
+        },
+        "deactivateUserTrigger": {
+          "$ref": "#/$defs/Trigger",
+          "description": "Webhook called when a user is deactivated."
+        },
+        "reactivateUserTrigger": {
+          "$ref": "#/$defs/Trigger",
+          "description": "Webhook called when a user is reactivated."
+        },
+        "deleteUserTrigger": {
+          "$ref": "#/$defs/Trigger",
+          "description": "Webhook called when a user is deleted."
+        }
+      }
+    },
+    "Trigger": {
+      "type": "object",
+      "description": "A webhook trigger configuration that calls an external endpoint on a user lifecycle event.",
+      "properties": {
+        "endpoint": {
+          "type": "string",
+          "description": "URL of the external endpoint to call. May be Base64-encoded."
+        },
+        "passUserObject": {
+          "type": "boolean",
+          "description": "Whether to include the full user object in the request body."
+        },
+        "body": {
+          "$ref": "#/$defs/Body",
+          "description": "Parameter configuration for constructing the request body."
+        },
+        "authentication": {
+          "$ref": "#/$defs/AuthenticationSettings",
+          "description": "Authentication configuration for calling the endpoint."
+        }
+      }
+    },
+    "Body": {
+      "type": "object",
+      "description": "Defines which user attributes to include as parameters in a trigger request body.",
+      "properties": {
+        "signinname": {
+          "$ref": "#/$defs/BodyParameter",
+          "description": "Sign-in name parameter configuration."
+        },
+        "objectid": {
+          "$ref": "#/$defs/BodyParameter",
+          "description": "User object ID parameter configuration."
+        },
+        "country": {
+          "$ref": "#/$defs/BodyParameter",
+          "description": "User country parameter configuration."
+        },
+        "applicationId": {
+          "$ref": "#/$defs/BodyParameter",
+          "description": "Application ID parameter configuration."
+        }
+      }
+    },
+    "BodyParameter": {
+      "type": "object",
+      "description": "Configuration for a single parameter in a trigger request body.",
+      "properties": {
+        "parameterType": {
+          "type": "string",
+          "description": "The type or format of the parameter."
+        },
+        "value": {
+          "type": "string",
+          "description": "A static value or template for the parameter."
+        }
+      }
+    },
+    "AuthenticationSettings": {
+      "type": "object",
+      "description": "Authentication configuration for calling an external trigger endpoint.",
+      "properties": {
+        "authenticationMethod": {
+          "type": "string",
+          "enum": ["None", "BearerToken", "Header"],
+          "description": "The authentication method to use when calling the endpoint."
+        },
+        "tokenAuth": {
+          "$ref": "#/$defs/TokenAuthenticationSettings",
+          "description": "OAuth2 client credentials configuration (used when authenticationMethod is 'BearerToken')."
+        },
+        "headerAuth": {
+          "$ref": "#/$defs/HeaderAuthenticationSettings",
+          "description": "Custom header authentication configuration (used when authenticationMethod is 'Header')."
+        }
+      }
+    },
+    "TokenAuthenticationSettings": {
+      "type": "object",
+      "description": "OAuth2 client credentials configuration for obtaining a bearer token.",
+      "properties": {
+        "clientIdentifier": {
+          "type": "string",
+          "description": "OAuth2 client ID."
+        },
+        "tenant": {
+          "type": "string",
+          "description": "Azure AD tenant ID or domain."
+        },
+        "clientSecretName": {
+          "type": "string",
+          "description": "Name of the Key Vault secret containing the client secret."
+        },
+        "scope": {
+          "type": "string",
+          "description": "OAuth2 scope to request."
+        }
+      }
+    },
+    "HeaderAuthenticationSettings": {
+      "type": "object",
+      "description": "Custom HTTP header authentication configuration.",
+      "properties": {
+        "key": {
+          "type": "string",
+          "description": "HTTP header name."
+        },
+        "valueName": {
+          "type": "string",
+          "description": "Name of the Key Vault secret containing the header value."
+        }
+      }
+    },
+    "RelyingPartyConfiguration": {
+      "type": "object",
+      "description": "Relying Party policy configuration for a specific application within this organization. Controls the Entra External ID authentication journey behavior.",
+      "properties": {
+        "appInsightsKey": {
+          "type": "string",
+          "description": "Application Insights instrumentation key for policy telemetry."
+        },
+        "mfa": {
+          "type": "boolean",
+          "description": "Whether multi-factor authentication is enabled for this application."
+        },
+        "country": {
+          "type": "string",
+          "description": "Country code for data residency routing."
+        },
+        "timezone": {
+          "type": "string",
+          "description": "Timezone identifier for the application."
+        },
+        "claimsList": {
+          "type": "array",
+          "items": { "$ref": "#/$defs/TokenClaim" },
+          "description": "Claims to include in the token issued by this Relying Party policy."
+        },
+        "socialProviders": {
+          "type": "object",
+          "additionalProperties": { "$ref": "#/$defs/SocialProviderConfiguration" },
+          "description": "Social identity provider configurations, keyed by provider name."
+        },
+        "selfServiceSignUp": {
+          "type": "boolean",
+          "description": "Whether end users can self-register for this application."
+        },
+        "persistFederatedEmails": {
+          "type": "boolean",
+          "description": "Whether to persist email addresses from federated identity providers in Entra External ID."
+        }
+      }
+    },
+    "TokenClaim": {
+      "type": "object",
+      "description": "A claim configured for inclusion in a Relying Party token. Extends the base Claims type with token-specific flags.",
+      "allOf": [{ "$ref": "#/$defs/Claims" }],
+      "properties": {
+        "id": true,
+        "userInputType": true,
+        "possibleValues": true,
+        "dataType": true,
+        "externalEnumeration": true,
+        "isEnabled": {
+          "type": "boolean",
+          "description": "Whether this claim is enabled in the token."
+        },
+        "isProgressiveProfileClaim": {
+          "type": "boolean",
+          "description": "Whether this claim is a progressive profile claim (collected over multiple sign-ins)."
+        },
+        "isTokenClaim": {
+          "type": "boolean",
+          "description": "Whether this claim should be emitted in the issued token."
+        },
+        "isSubjectClaim": {
+          "type": "boolean",
+          "description": "Whether this claim is the subject (sub) claim."
+        }
+      }
+    },
+    "SocialProviderConfiguration": {
+      "type": "object",
+      "description": "Configuration for a social identity provider (e.g., Google, Facebook).",
+      "properties": {
+        "clientId": {
+          "type": "string",
+          "description": "OAuth2 client ID for the social provider."
+        },
+        "enabled": {
+          "type": "boolean",
+          "description": "Whether this social provider is enabled."
+        },
+        "secretName": {
+          "type": "string",
+          "description": "Name of the Key Vault secret containing the social provider's client secret."
+        }
+      }
+    }
+  }
+}

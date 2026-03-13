@@ -1,0 +1,23 @@
+{
+    "BUTTON_CREATE": "Create",
+    "BUTTON_DELETE": "Delete",
+    "BUTTON_DISMISS_ERROR": "Dismiss",
+    "BUTTON_SEARCH": "Search",
+    "BUTTON_SIGN_IN": "Sign In",
+    "BUTTON_SIGN_OUT": "Sign Out",
+    "BUTTON_SUBMIT": "Submit",
+    "DIALOG_DELETE_CANCEL": "Cancel",
+    "DIALOG_DELETE_CONFIRM": "Delete",
+    "DIALOG_DELETE_DESCRIPTION": "Are you sure you want to delete this object? This action cannot be undone.",
+    "DIALOG_DELETE_TITLE": "Confirm deletion",
+    "ERROR_OBJECT_STALE": "This object has been modified by another user. Please reload to see the latest version.",
+    "ERROR_SIGN_IN_FAILED": "Sign in failed. Please try again.",
+    "ERROR_UNEXPECTED": "An unexpected error occurred.",
+    "HEADING_APPLICATION": "Daxter Administration",
+    "LABEL_NO": "no",
+    "LABEL_NO_ITEMS_FOUND": "No items found.",
+    "LABEL_YES": "yes",
+    "PLACEHOLDER_SEARCH": "Find...",
+    "PLACEHOLDER_SEARCHABLE_ATTRIBUTE": "Search by...",
+    "PLACEHOLDER_TYPE_SELECTOR": "Select a type..."
+}

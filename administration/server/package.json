@@ -1,0 +1,31 @@
+{
+  "name": "daxter",
+  "version": "1.0.0",
+  "description": "Distributed Administration for Entra External ID",
+  "main": "index.js",
+  "scripts": {
+    "start": "node index.js",
+    "test": "node test.js"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/Grit-Software-Systems/daxter.git"
+  },
+  "author": "Craig McMurtry",
+  "license": "ISC",
+  "bugs": {
+    "url": "https://github.com/Grit-Software-Systems/daxter/issues"
+  },
+  "homepage": "https://github.com/Grit-Software-Systems/daxter#readme",
+  "dependencies": {
+    "@azure/msal-node": "^2.16.2",
+    "@azure/storage-blob": "^12.26.0",
+    "@microsoft/microsoft-graph-client": "^3.0.7",
+    "cors": "^2.8.5",
+    "dotenv": "^16.4.7",
+    "express": "^4.21.2",
+    "isomorphic-fetch": "^3.0.0",
+    "jsonwebtoken": "^9.0.3",
+    "jwks-rsa": "^4.0.1"
+  }
+}

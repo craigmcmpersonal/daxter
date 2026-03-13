@@ -1,0 +1,30 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(cd /c/repos/dx/administration/server && node -e \"const result = require\\('dotenv'\\).config\\(\\); console.log\\('error:', result.error\\); console.log\\('STORAGE_CONNECTION_STRING:', process.env.STORAGE_CONNECTION_STRING\\);\")",
+      "Bash(timeout 5 node index.js 2>&1 || true)",
+      "Bash(cd /c/repos/dx/administration && timeout 5 node server/index.js 2>&1 || true)",
+      "Bash(timeout 5 node server/index.js 2>&1 || true)",
+      "Bash(cd /c/repos/dx/administration/server && timeout 5 node index.js 2>&1 || true)",
+      "Bash(xxd /c/repos/dx/administration/server/.env | head -5)",
+      "Bash(node -e \"const path = require\\('path'\\); const dotenv = require\\('dotenv'\\); const fp = path.resolve\\(__dirname, '.env'\\); console.log\\('path:', fp\\); const r = dotenv.config\\({path: fp}\\); console.log\\('error:', r.error\\); console.log\\('parsed keys:', r.parsed ? Object.keys\\(r.parsed\\) : 'none'\\); console.log\\('STORAGE_CONNECTION_STRING:', process.env.STORAGE_CONNECTION_STRING ? 'SET' : 'UNDEFINED'\\);\")",
+      "Bash(cd /c/repos/dx/administration/server && node --test ../test/lib/storage-client.test.js 2>&1 | head -30)",
+      "Bash(node --test ../test/lib/dotenv-loading.test.js 2>&1)",
+      "Bash(taskkill //F //IM node.exe 2>/dev/null; sleep 1; timeout 5 node index.js 2>&1 || true)",
+      "Bash(node --test ../test/lib/dotenv-loading.test.js ../test/lib/storage-client.test.js 2>&1 | tail -20)",
+      "Bash(cd /c/repos/dx/administration/client && npx vite build 2>&1 | tail -15)",
+      "Bash(node --test test/lib/schema-registry.test.js 2>&1)",
+      "Bash(cd C:/repos/dx/administration && node --test test/routes/types-routes.test.js 2>&1 | tail -30)",
+      "Bash(cd C:/repos/dx/administration/server && node -e \"require\\('./lib/constants.js'\\); require\\('./lib/schema-registry.js'\\); require\\('./lib/object-service.js'\\); require\\('./routes/types-routes.js'\\); require\\('./routes/object-routes.js'\\); console.log\\('All modules loaded successfully.'\\)\" 2>&1)",
+      "Bash(cd /c/repos/dx/administration/client && npx tsc --noEmit 2>&1)",
+      "Bash(npx tsc:*)",
+      "Bash(cd \"C:/repos/dx/administration\" && npm test 2>&1)",
+      "Bash(cd \"C:/repos/dx/administration/server\" && npm test 2>&1)",
+      "Bash(cd \"C:/repos/dx/administration/server\" && node -e \"const u = require\\('./lib/utilities.js'\\); u.log\\('Test info.', { key: 'value' }\\); u.report\\('Test error.', new Error\\('boom'\\), { typeName: 'org' }\\); u.warn\\('Test warn.', { path: '/foo' }\\);\" 2>&1)",
+      "Bash(cd \"C:/repos/dx/administration/server\" && node -e \"require\\('./lib/constants.js'\\); require\\('./lib/utilities.js'\\); require\\('./lib/token-exchange.js'\\); console.log\\('All modules loaded successfully.'\\);\" 2>&1)",
+      "Bash(cd \"C:/repos/dx/administration/server\" && node -e \"const {startSession} = require\\('./lib/session.js'\\); const {log, report, warn} = require\\('./lib/utilities.js'\\); startSession\\({userIdentifier: null}\\); log\\('With session.', {key: 'value'}\\); report\\('Error with session.', new Error\\('boom'\\)\\); warn\\('Warning with session.'\\);\" 2>&1)",
+      "Bash(cd \"C:/repos/dx/administration/server\" && node -e \"const {log} = require\\('./lib/utilities.js'\\); log\\('No session.'\\);\" 2>&1)",
+      "Bash(git rm:*)"
+    ]
+  }
+}
